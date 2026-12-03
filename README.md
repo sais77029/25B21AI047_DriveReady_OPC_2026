@@ -1,35 +1,38 @@
-# 🍰 Agentic AI – Day 4: Sweet Crumbs AI Bakery Order Assistant
+# 🍰 Agentic AI – Day 5: Sweet Crumbs AI Assistant with Memory & RAG
 
-### Building AI Agents with Tools, Structured Output & Google Sheets
+### Building Intelligent AI Agents Using Retrieval-Augmented Generation and Conversational Memory
 
 **Learning Program:** Drive Ready – AI Agents | One Person Company (OPC) 2026  
 **Student Name:** Gunnam Satya Sai Ram  
 **Branch:** Artificial Intelligence and Machine Learning (AIML)  
-**Program:** B.Tech  
-**Domain:** Agentic AI | LLM Applications | Automation
+**Degree:** B.Tech  
+**Domain:** Agentic AI | RAG | Vector Databases | Memory Management
 
 ---
 
 ## 1. Project Overview
 
-As part of Day 4 of my **Drive Ready – AI Agents | One Person Company (OPC) 2026** learning journey, I explored how AI agents can interact with external tools, generate structured outputs, validate information, and perform automated tasks.
+As part of Day 5 of my **Drive Ready – AI Agents | One Person Company (OPC) 2026** learning journey, I explored Retrieval-Augmented Generation (RAG), vector databases, semantic search, and conversational memory.
 
-For this practical implementation, I developed **Sweet Crumbs – AI Bakery Order Assistant**, an intelligent conversational assistant designed to simplify customer interactions and automate bakery order management.
+For this practical implementation, I developed **Sweet Crumbs – Agentic AI with Memory & RAG**, an intelligent bakery assistant designed to provide accurate and context-aware responses to customer queries.
 
-The application uses Python, LangChain, and the Groq API to process customer requests and execute specific operations through custom Python tools.
+The application uses Python, LangChain, LangGraph, Groq, and ChromaDB to retrieve relevant business information and generate responses based on stored knowledge.
 
-Additionally, I integrated Google Sheets to store validated customer orders automatically, demonstrating how AI agents can interact with external applications and manage real-world business operations.
+By integrating a vector database with conversational memory, the assistant can retrieve relevant bakery policies, maintain conversation context, and reduce incorrect or unsupported responses.
+
+This project demonstrates how Retrieval-Augmented Generation and memory management can improve the reliability and effectiveness of AI-powered customer support applications.
 
 ## 2. Project Objectives
 
-- Understand the fundamentals of tool-based AI agents.
-- Develop custom Python tools using LangChain.
-- Implement structured outputs using Pydantic.
-- Validate customer order information before processing.
-- Integrate Google Sheets with Python applications.
-- Automate customer order storage.
-- Understand agent tool calling and execution traces.
-- Build a conversational AI assistant for business automation.
+- Understand the fundamentals of Retrieval-Augmented Generation (RAG).
+- Explore vector databases and their applications in AI.
+- Store bakery business information in ChromaDB.
+- Implement semantic search for relevant information retrieval.
+- Integrate custom retrieval tools into an AI agent.
+- Implement conversational memory using LangGraph.
+- Maintain independent conversation histories using thread IDs.
+- Improve response accuracy by grounding answers in retrieved information.
+- Reduce hallucinations in LLM-powered applications.
 
 ## 3. Technologies and Tools Used
 
@@ -39,150 +42,171 @@ Additionally, I integrated Google Sheets to store validated customer orders auto
 | Development Environment | Google Colab |
 | LLM API Provider | Groq API |
 | AI Framework | LangChain |
-| Language Model | Groq-hosted LLM |
-| Data Validation | Pydantic |
-| Spreadsheet Integration | Google Sheets |
-| Python Library | gspread |
-| AI Concepts | Tool Calling, Structured Output, Agent Execution |
-| Automation | Automated Order Logging |
+| Agent Framework | LangGraph |
+| Vector Database | ChromaDB |
+| AI Architecture | Retrieval-Augmented Generation (RAG) |
+| Search Technique | Semantic Search |
+| Memory Management | Checkpoint-Based Memory |
+| Core Concepts | Embeddings, Retrieval, Context Management |
 
 ## 4. Project Implementation
 
-### 4.1 AI Agent Development
+### 4.1 ChromaDB Knowledge Base Development
 
-Developed a conversational AI assistant capable of understanding customer requests and selecting appropriate tools to perform specific business operations.
+Created a ChromaDB collection named `sweet_crumbs_faq` to store 12 predefined bakery-related facts.
 
-The assistant uses LangChain to connect the LLM with custom Python functions.
+The knowledge base acts as an information source for answering customer questions.
 
-### 4.2 Price Checking Tool
+**Information Categories:**
 
-Implemented a custom `get_price` tool to calculate the total cost of bakery products based on the predefined menu and customer quantity.
+- Delivery policies and delivery charges.
+- Accepted payment methods.
+- Order cancellation policies.
+- Photo cake requirements.
+- Advance order notice periods.
+- Eggless cake availability.
+- Allergen information.
+- Cake storage instructions.
+- Custom cake messages.
+- Candle availability.
+- Discount policies.
+- Customer pickup timings.
 
-**Features:**
-- Retrieves product prices.
-- Accepts product names and quantities.
-- Calculates the total order price.
-- Provides pricing information to customers.
+### 4.2 Semantic Search Implementation
 
-### 4.3 Opening Hours Verification
+Implemented vector-based semantic search to identify relevant information from the ChromaDB knowledge base based on customer questions.
 
-Implemented an `is_open` tool to check whether the bakery is currently operating based on its predefined business hours.
+Unlike traditional keyword matching, semantic search focuses on understanding the meaning and context of a query.
 
-This allows customers to receive relevant information about bakery availability.
+**Example Interaction:**
 
-### 4.4 Structured Order Validation Using Pydantic
+**Customer Query:**
 
-Integrated Pydantic to define structured customer order information and validate the input before processing.
+"What is your delivery policy and delivery charge?"
 
-Validation includes:
+**Retrieved Information:**
 
-- Customer order details.
-- Valid bakery menu items.
-- Product quantities.
-- Pickup dates.
-- Required information for order processing.
+"We deliver within 5 km of the bakery. Delivery is Rs 50, free for orders above Rs 1,000."
 
-This approach helps maintain data consistency and reduces invalid order submissions.
+This approach helps the assistant retrieve relevant business information even when customers use different words to ask similar questions.
 
-### 4.5 Google Sheets Integration
+### 4.3 Custom FAQ Search Tool
 
-Integrated Google Sheets with Python using the `gspread` library to automate customer order management.
+Developed a custom Python tool named `search_faq` to connect the AI agent with the ChromaDB knowledge base.
 
-Implemented a custom `log_order` tool to store validated and confirmed orders in a Google spreadsheet.
+**Key Features:**
 
-**Key capabilities:**
-- Connects Python applications with Google Sheets.
-- Stores customer order information.
-- Automatically records confirmed orders.
-- Maintains an organized order database.
-- Reduces manual order-entry work.
+- Accepts customer questions as input.
+- Performs semantic search in ChromaDB.
+- Retrieves relevant bakery information.
+- Provides retrieved content to the AI agent.
+- Supports accurate responses to business policy questions.
 
-### 4.6 Conversational AI and Memory
+This implementation demonstrates how external knowledge retrieval can be integrated into an AI agent through custom tools.
 
-Implemented conversational interactions using a system prompt and conversation history.
+### 4.4 Conversational Memory Using LangGraph
 
-The assistant can:
-- Understand customer requests.
-- Respond to product and pricing questions.
-- Maintain conversational context.
-- Use relevant tools to perform operations.
-- Provide structured responses based on customer information.
+Implemented checkpoint-based conversational memory to maintain context across multiple customer interactions.
 
-## 5. Bakery Menu and Pricing
+The implementation uses LangGraph memory capabilities to preserve conversation history.
 
-The Sweet Crumbs Home Bakery uses the following predefined product menu.
+**Key Features:**
 
-| Product | Price |
-|---|---:|
-| Plum Cake | ₹500 |
-| Chocolate Cake | ₹650 |
-| Cupcake | ₹80 |
+- Maintains previous conversation messages.
+- Supports contextual follow-up questions.
+- Uses separate thread IDs for different customers.
+- Keeps individual customer conversations independent.
+- Improves continuity during multi-turn conversations.
 
-**Additional Information:** Eggless versions are available for all listed cake products.
+### 4.5 Reliable Response Generation
 
-## 6. Testing and Validation
+Configured the AI assistant to use retrieved knowledge when answering bakery-related policy questions.
 
-Performed practical testing to verify the assistant's functionality, tool execution, and order validation.
+The assistant follows instructions to:
 
-The testing process covered:
+- Prioritize information retrieved from the knowledge base.
+- Avoid inventing unsupported business policies.
+- Communicate clearly when information is unavailable.
+- Provide relevant answers based on customer queries.
+- Maintain conversational context during interactions.
+
+This approach helps reduce hallucinations and improves the reliability of the assistant.
+
+## 5. Testing and Validation
+
+Performed practical testing to evaluate knowledge retrieval, response accuracy, and conversational memory.
 
 | Test Case | Testing Objective |
 |---|---|
-| Price Checking | Verify product prices and total calculations. |
-| Opening Hours | Check bakery operating hours. |
-| Invalid Menu Items | Validate unsupported product names. |
-| Missing Pickup Dates | Identify incomplete order information. |
-| Invalid Quantities | Prevent invalid quantity inputs. |
-| Structured Extraction | Extract customer order details from natural-language messages. |
-| Google Sheets Integration | Verify that confirmed orders are recorded correctly. |
+| Delivery Policy | Verify retrieval of delivery information and charges. |
+| Allergen Information | Retrieve relevant allergen details. |
+| Photo Cake Notice Period | Check advance booking requirements. |
+| UPI Payment | Verify accepted payment methods. |
+| Unknown Questions | Check assistant behaviour when information is unavailable. |
+| Conversation Context | Test contextual follow-up questions. |
+| Customer Isolation | Verify independent conversations using separate thread IDs. |
 
-These tests helped evaluate the reliability of the assistant and ensure that customer information is validated before order storage.
+These tests helped evaluate the assistant's ability to retrieve relevant information and maintain consistent responses across multiple interactions.
 
-## 7. How to Run the Project
+## 6. How to Run the Project
 
-**Step 1:** Open the project notebook in Google Colab.
+**Step 1:** Open the Day 5 project notebook using Google Colab.
 
-**Step 2:** Configure your Groq API key using Google Colab Secrets.
+**Step 2:** Install the required Python dependencies.
 
-```python
-GROQ_API_KEY = userdata.get("GROQ_API_KEY")
-```
+**Step 3:** Configure the Groq API key securely using Google Colab Secrets.
 
-**Step 3:** Execute the notebook cells sequentially.
+**Step 4:** Execute the required setup and agent-tool implementation cells.
 
-**Step 4:** Authenticate your Google account when prompted to enable Google Sheets access.
+**Step 5:** Create the ChromaDB FAQ collection and populate it with bakery information.
 
-**Step 5:** Interact with the Sweet Crumbs AI Bakery Assistant by entering customer queries.
+**Step 6:** Configure the custom `search_faq` retrieval tool.
 
-**Step 6:** Place a sample order and verify that the validated order details are successfully stored in Google Sheets.
+**Step 7:** Initialize the AI agent with conversational memory and checkpointing.
 
-**Security Note:** Keep API credentials and Google authentication information secure. Never upload private credentials or secret keys to a public GitHub repository.
+**Step 8:** Run customer queries and perform retrieval and conversation-memory tests.
 
-## 8. Key Learning Outcomes
+**Security Note:** Never expose API keys, authentication tokens, or private credentials in public GitHub repositories.
+
+## 7. Key Learning Outcomes
 
 Through this practical implementation, I gained hands-on experience in:
 
-- Building tool-based AI agents using LangChain.
-- Creating custom Python tools using the `@tool` decorator.
-- Connecting LLMs with external Python functions.
-- Implementing structured data models using Pydantic.
-- Validating customer information before processing.
-- Integrating Google Sheets with Python using `gspread`.
-- Automating customer order management.
-- Understanding agent tool calls and execution traces.
-- Developing practical AI-powered business automation applications.
+- Understanding Retrieval-Augmented Generation (RAG) architecture.
+- Working with vector databases using ChromaDB.
+- Understanding semantic search and information retrieval.
+- Creating and managing knowledge bases.
+- Integrating custom retrieval tools into AI agents.
+- Implementing conversational memory using LangGraph.
+- Understanding checkpoint-based memory management.
+- Managing independent conversations using thread IDs.
+- Grounding LLM responses in retrieved business information.
+- Developing more reliable and context-aware AI assistants.
 
-## 9. Task Completion Status
+## 8. Task Completion Status
 
 **Status: COMPLETED**
 
-Successfully developed the Sweet Crumbs AI Bakery Order Assistant with custom LangChain tools, Pydantic-based structured validation, conversational memory, and Google Sheets integration.
+Successfully implemented the Sweet Crumbs AI Bakery Assistant using Retrieval-Augmented Generation, ChromaDB, LangChain, and LangGraph.
 
-The implementation demonstrates how AI agents can use external tools and structured data to perform practical business operations.
+The implementation demonstrates how vector-based knowledge retrieval and conversational memory can work together to build intelligent, context-aware, and more reliable AI-powered applications.
+
+## 9. Future Enhancements
+
+Potential improvements for future development include:
+
+- Expanding the bakery knowledge base with additional business information.
+- Improving semantic retrieval accuracy.
+- Implementing advanced RAG techniques.
+- Developing a web-based chatbot interface.
+- Integrating real-time order tracking.
+- Adding customer-specific order history.
+- Exploring more advanced AI agent architectures.
+- Integrating additional external tools and APIs.
 
 ## 10. Learning Journey
 
-My Agentic AI learning journey continues with a focus on developing intelligent, tool-enabled applications and understanding how LLMs can automate real-world business processes.
+My Agentic AI learning journey continues with a focus on developing intelligent applications using LLMs, external tools, knowledge retrieval, and memory management.
 
 **Previous Learning Modules:**
 
@@ -190,8 +214,9 @@ My Agentic AI learning journey continues with a focus on developing intelligent,
 - **Day 2:** Prompts, Memory & Python for AI Agents.
 - **Day 3:** Building an AI Customer Support Assistant.
 - **Day 4:** Building AI Agents with Tools, Structured Output & Google Sheets.
+- **Day 5:** Building Agentic AI Applications with Memory & RAG.
 
-Each practical implementation helps me strengthen my knowledge of Artificial Intelligence, Machine Learning, Large Language Models, and AI agent development.
+Each practical implementation helps me strengthen my technical knowledge and develop real-world applications using Artificial Intelligence, Machine Learning, and Agentic AI technologies.
 
 ---
 
@@ -202,4 +227,9 @@ Each practical implementation helps me strengthen my knowledge of Artificial Int
 **Degree:** Bachelor of Technology (B.Tech)  
 **Learning Program:** Drive Ready – AI Agents | One Person Company (OPC) 2026
 
-*Exploring Artificial Intelligence, developing intelligent agents, and transforming ideas into practical AI-powered solutions.*
+*Learning continuously, exploring intelligent technologies, and building practical AI-powered solutions.*
+
+---
+**Project:** Sweet Crumbs – Agentic AI with Memory & RAG  
+**Day:** 05  
+**Status:** Successfully Completed
