@@ -1,36 +1,35 @@
-# Agentic AI – Day 3: Building an AI Customer Support Assistant
+# 🍰 Agentic AI – Day 4: Sweet Crumbs AI Bakery Order Assistant
 
-### Sweet Crumbs Home Bakery | Drive Ready – AI Agents | OPC 2026
+### Building AI Agents with Tools, Structured Output & Google Sheets
 
+**Learning Program:** Drive Ready – AI Agents | One Person Company (OPC) 2026  
 **Student Name:** Gunnam Satya Sai Ram  
 **Branch:** Artificial Intelligence and Machine Learning (AIML)  
 **Program:** B.Tech  
-**Technologies:** Python | LangChain | Groq API | GPT-OSS-120B | Google Colab
+**Domain:** Agentic AI | LLM Applications | Automation
 
 ---
 
 ## 1. Project Overview
 
-As part of Day 3 of my **Drive Ready – AI Agents | One Person Company (OPC) 2026** learning journey, I explored the practical implementation of Large Language Models (LLMs), prompt engineering, automated testing, and fundamental AI agent concepts.
+As part of Day 4 of my **Drive Ready – AI Agents | One Person Company (OPC) 2026** learning journey, I explored how AI agents can interact with external tools, generate structured outputs, validate information, and perform automated tasks.
 
-The main objective of this practical was to understand how to build, configure, evaluate, and improve an intelligent customer support application using Python, LangChain, and the Groq API.
+For this practical implementation, I developed **Sweet Crumbs – AI Bakery Order Assistant**, an intelligent conversational assistant designed to simplify customer interactions and automate bakery order management.
 
-For this implementation, I continued developing the **Sweet Crumbs Home Bakery AI Assistant**, a customer support chatbot designed to handle customer queries related to bakery products, pricing, and business policies.
+The application uses Python, LangChain, and the Groq API to process customer requests and execute specific operations through custom Python tools.
 
-This project demonstrates how structured system prompts, LLM chains, conversation history, and automated evaluation techniques can be combined to develop more reliable and consistent AI-powered applications.
+Additionally, I integrated Google Sheets to store validated customer orders automatically, demonstrating how AI agents can interact with external applications and manage real-world business operations.
 
-## 2. Learning Objectives
+## 2. Project Objectives
 
-- Understand the fundamentals of LLM-powered applications.
-- Develop structured system prompts using prompt engineering techniques.
-- Build LLM chains using the LangChain framework.
-- Integrate Groq-hosted language models with Python.
-- Implement conversation history for contextual interactions.
-- Perform automated testing of chatbot responses.
-- Evaluate LLM performance using test pass rates.
-- Experiment with prompt improvements and temperature settings.
-- Understand the differences between traditional Python programs, LLM applications, and AI agents.
-- Develop reusable Python functions for future agent-tool integration.
+- Understand the fundamentals of tool-based AI agents.
+- Develop custom Python tools using LangChain.
+- Implement structured outputs using Pydantic.
+- Validate customer order information before processing.
+- Integrate Google Sheets with Python applications.
+- Automate customer order storage.
+- Understand agent tool calling and execution traces.
+- Build a conversational AI assistant for business automation.
 
 ## 3. Technologies and Tools Used
 
@@ -38,165 +37,169 @@ This project demonstrates how structured system prompts, LLM chains, conversatio
 |---|---|
 | Programming Language | Python |
 | Development Environment | Google Colab |
-| LLM Framework | LangChain |
 | LLM API Provider | Groq API |
-| Language Model | GPT-OSS-120B |
-| Prompt Engineering | System Prompt, ChatPromptTemplate |
-| Testing | CSV-Based Automated Testing |
-| Data Handling | Python, CSV |
-| Core Concepts | LLM Chains, Conversation History, AI Agents |
+| AI Framework | LangChain |
+| Language Model | Groq-hosted LLM |
+| Data Validation | Pydantic |
+| Spreadsheet Integration | Google Sheets |
+| Python Library | gspread |
+| AI Concepts | Tool Calling, Structured Output, Agent Execution |
+| Automation | Automated Order Logging |
 
 ## 4. Project Implementation
 
-### 4.1 System Prompt Engineering
+### 4.1 AI Agent Development
 
-Designed a custom SYSTEM prompt to define the chatbot's identity, responsibilities, business information, and behavioural guidelines.
+Developed a conversational AI assistant capable of understanding customer requests and selecting appropriate tools to perform specific business operations.
 
-Implementation highlights:
+The assistant uses LangChain to connect the LLM with custom Python functions.
 
-- Defined the chatbot's role and responsibilities.
-- Incorporated five predefined business facts.
-- Established three behavioural rules.
-- Added instructions to prevent incorrect product pricing.
-- Restricted the chatbot from making unconfirmed business promises.
-- Improved response consistency and relevance.
+### 4.2 Price Checking Tool
 
-### 4.2 LLM Chain Development
+Implemented a custom `get_price` tool to calculate the total cost of bakery products based on the predefined menu and customer quantity.
 
-Developed an LLM processing pipeline using LangChain and integrated it with the Groq API.
+**Features:**
+- Retrieves product prices.
+- Accepts product names and quantities.
+- Calculates the total order price.
+- Provides pricing information to customers.
 
-Key implementation features:
+### 4.3 Opening Hours Verification
 
-- Used `ChatPromptTemplate` to structure conversations.
-- Integrated the GPT-OSS-120B model through Groq.
-- Configured the chatbot to generate responses based on system instructions.
-- Implemented conversation history to maintain contextual interactions.
+Implemented an `is_open` tool to check whether the bakery is currently operating based on its predefined business hours.
 
-### 4.3 Automated Testing
+This allows customers to receive relevant information about bakery availability.
 
-Developed an automated testing mechanism to evaluate the chatbot's response quality.
+### 4.4 Structured Order Validation Using Pydantic
 
-Implementation details:
+Integrated Pydantic to define structured customer order information and validate the input before processing.
 
-- Created a `tests.csv` file containing 10 customer questions.
-- Defined expected response keywords for each test case.
-- Developed a Python testing function to evaluate generated responses.
-- Compared actual responses against expected keywords.
-- Calculated overall performance using test pass rates.
+Validation includes:
 
-This approach helped evaluate chatbot behaviour systematically instead of relying only on manual testing.
+- Customer order details.
+- Valid bakery menu items.
+- Product quantities.
+- Pickup dates.
+- Required information for order processing.
 
-### 4.4 Prompt Improvement Experiment
+This approach helps maintain data consistency and reduces invalid order submissions.
 
-Conducted a prompt improvement experiment to understand how system instructions influence LLM performance.
+### 4.5 Google Sheets Integration
 
-Experiment process:
+Integrated Google Sheets with Python using the `gspread` library to automate customer order management.
 
-1. Executed the initial chatbot implementation.
-2. Recorded the baseline automated testing results.
-3. Improved the SYSTEM prompt by introducing a price-calculation instruction.
-4. Executed the automated tests again.
-5. Compared the baseline and improved prompt results.
+Implemented a custom `log_order` tool to store validated and confirmed orders in a Google spreadsheet.
 
-This experiment demonstrated the importance of clear and specific instructions in improving LLM responses.
+**Key capabilities:**
+- Connects Python applications with Google Sheets.
+- Stores customer order information.
+- Automatically records confirmed orders.
+- Maintains an organized order database.
+- Reduces manual order-entry work.
 
-### 4.5 Temperature Experiment
+### 4.6 Conversational AI and Memory
 
-Experimented with different LLM generation settings to understand their influence on response behaviour.
+Implemented conversational interactions using a system prompt and conversation history.
 
-The model was tested twice using a temperature setting of `1.0`.
+The assistant can:
+- Understand customer requests.
+- Respond to product and pricing questions.
+- Maintain conversational context.
+- Use relevant tools to perform operations.
+- Provide structured responses based on customer information.
 
-**Experimental Results**
+## 5. Bakery Menu and Pricing
 
-| Experiment | Temperature | Pass Rate |
-|---|---:|---:|
-| Run 1 | 1.0 | 60% |
-| Run 2 | 1.0 | 60% |
+The Sweet Crumbs Home Bakery uses the following predefined product menu.
 
-**Observation:**
+| Product | Price |
+|---|---:|
+| Plum Cake | ₹500 |
+| Chocolate Cake | ₹650 |
+| Cupcake | ₹80 |
 
-Both experimental runs achieved an identical pass rate of 60%.
+**Additional Information:** Eggless versions are available for all listed cake products.
 
-This indicates that repeated executions with the same temperature setting can produce the same overall evaluation score. However, temperature alone does not guarantee identical responses or performance.
+## 6. Testing and Validation
 
-### 4.6 Understanding AI Agents
+Performed practical testing to verify the assistant's functionality, tool execution, and order validation.
 
-Explored the fundamental differences between traditional Python programming, standalone LLM interactions, and AI agents.
+The testing process covered:
 
-| Concept | Description |
+| Test Case | Testing Objective |
 |---|---|
-| Plain Python Code | Executes predefined instructions and functions. |
-| Single LLM Call | Generates responses based on user input and prompts. |
-| AI Agent | Uses an LLM to determine actions and interact with tools to accomplish tasks. |
+| Price Checking | Verify product prices and total calculations. |
+| Opening Hours | Check bakery operating hours. |
+| Invalid Menu Items | Validate unsupported product names. |
+| Missing Pickup Dates | Identify incomplete order information. |
+| Invalid Quantities | Prevent invalid quantity inputs. |
+| Structured Extraction | Extract customer order details from natural-language messages. |
+| Google Sheets Integration | Verify that confirmed orders are recorded correctly. |
 
-Additionally, implemented two reusable Python functions as preparation for future agent-tool integration.
+These tests helped evaluate the reliability of the assistant and ensure that customer information is validated before order storage.
 
-**Function 1: `get_price()`**
+## 7. How to Run the Project
 
-Calculates bakery product prices based on the selected product and required quantity.
+**Step 1:** Open the project notebook in Google Colab.
 
-**Function 2: `check_order_availability()`**
+**Step 2:** Configure your Groq API key using Google Colab Secrets.
 
-Checks whether a customer's order follows the bakery's minimum 24-hour advance-order policy.
-
-These functions establish the foundation for integrating external tools into future AI agent applications.
-
-## 5. Repository Structure
-
-```text
-agenticAI-Day3/
-│
-├── agenticAI_Day3.ipynb
-├── tests.csv
-└── README.md
+```python
+GROQ_API_KEY = userdata.get("GROQ_API_KEY")
 ```
 
-| File Name | Description |
-|---|---|
-| `agenticAI_Day3.ipynb` | Google Colab notebook containing the complete implementation and experiments. |
-| `tests.csv` | Dataset containing customer questions and expected response keywords. |
-| `README.md` | Project documentation describing the implementation and learning outcomes. |
+**Step 3:** Execute the notebook cells sequentially.
 
-## 6. Key Learning Outcomes
+**Step 4:** Authenticate your Google account when prompted to enable Google Sheets access.
+
+**Step 5:** Interact with the Sweet Crumbs AI Bakery Assistant by entering customer queries.
+
+**Step 6:** Place a sample order and verify that the validated order details are successfully stored in Google Sheets.
+
+**Security Note:** Keep API credentials and Google authentication information secure. Never upload private credentials or secret keys to a public GitHub repository.
+
+## 8. Key Learning Outcomes
 
 Through this practical implementation, I gained hands-on experience in:
 
-- Designing structured SYSTEM prompts for business-specific AI applications.
-- Building LLM chains using LangChain.
-- Integrating GPT-OSS-120B through the Groq API.
-- Managing conversation history for contextual responses.
-- Developing automated evaluation systems for chatbot testing.
-- Measuring chatbot performance using test pass rates.
-- Understanding the impact of prompt modifications on LLM responses.
-- Experimenting with temperature settings.
-- Understanding the fundamental architecture of AI agents.
-- Creating reusable Python functions for future tool integration.
+- Building tool-based AI agents using LangChain.
+- Creating custom Python tools using the `@tool` decorator.
+- Connecting LLMs with external Python functions.
+- Implementing structured data models using Pydantic.
+- Validating customer information before processing.
+- Integrating Google Sheets with Python using `gspread`.
+- Automating customer order management.
+- Understanding agent tool calls and execution traces.
+- Developing practical AI-powered business automation applications.
 
-## 7. Task Completion Status
+## 9. Task Completion Status
 
 **Status: COMPLETED**
 
-Successfully implemented and tested the Day 3 practical exercises, including system prompt engineering, LangChain integration, conversation history, automated chatbot evaluation, prompt improvement experiments, temperature testing, and reusable Python functions.
+Successfully developed the Sweet Crumbs AI Bakery Order Assistant with custom LangChain tools, Pydantic-based structured validation, conversational memory, and Google Sheets integration.
 
-## 8. Learning Journey
+The implementation demonstrates how AI agents can use external tools and structured data to perform practical business operations.
 
-My Agentic AI learning journey continues with a focus on developing intelligent applications through practical implementation.
+## 10. Learning Journey
+
+My Agentic AI learning journey continues with a focus on developing intelligent, tool-enabled applications and understanding how LLMs can automate real-world business processes.
 
 **Previous Learning Modules:**
 
 - **Day 1:** Understanding LLMs and Making Your First API Call.
 - **Day 2:** Prompts, Memory & Python for AI Agents.
 - **Day 3:** Building an AI Customer Support Assistant.
+- **Day 4:** Building AI Agents with Tools, Structured Output & Google Sheets.
 
-Each day provides an opportunity to strengthen my technical knowledge, explore emerging AI technologies, and develop practical skills in building intelligent AI-powered applications.
+Each practical implementation helps me strengthen my knowledge of Artificial Intelligence, Machine Learning, Large Language Models, and AI agent development.
 
 ---
 
-## 9. Author Information
+## 👨‍💻 Author Information
 
 **Gunnam Satya Sai Ram**  
 **Branch:** Artificial Intelligence and Machine Learning (AIML)  
 **Degree:** Bachelor of Technology (B.Tech)  
 **Learning Program:** Drive Ready – AI Agents | One Person Company (OPC) 2026
 
-*Learning, experimenting, and building intelligent AI solutions through continuous practical development.*
+*Exploring Artificial Intelligence, developing intelligent agents, and transforming ideas into practical AI-powered solutions.*
