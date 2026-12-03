@@ -1,38 +1,43 @@
-# 🍰 Agentic AI – Day 5: Sweet Crumbs AI Assistant with Memory & RAG
+# 🍰 Agentic AI – Day 6: Workflows, Planning & LangGraph
 
-### Building Intelligent AI Agents Using Retrieval-Augmented Generation and Conversational Memory
+### Sweet Crumbs Home Bakery – Intelligent Workflow System
 
 **Learning Program:** Drive Ready – AI Agents | One Person Company (OPC) 2026  
 **Student Name:** Gunnam Satya Sai Ram  
 **Branch:** Artificial Intelligence and Machine Learning (AIML)  
-**Degree:** B.Tech  
-**Domain:** Agentic AI | RAG | Vector Databases | Memory Management
+**Degree:** Bachelor of Technology (B.Tech)  
+**Domain:** Agentic AI | LangGraph | Workflow Automation | AI Planning
 
 ---
 
 ## 1. Project Overview
 
-As part of Day 5 of my **Drive Ready – AI Agents | One Person Company (OPC) 2026** learning journey, I explored Retrieval-Augmented Generation (RAG), vector databases, semantic search, and conversational memory.
+As part of Day 6 of my **Drive Ready – AI Agents | One Person Company (OPC) 2026** learning journey, I explored the fundamentals of AI workflows, planning techniques, state management, and conditional execution using LangGraph.
 
-For this practical implementation, I developed **Sweet Crumbs – Agentic AI with Memory & RAG**, an intelligent bakery assistant designed to provide accurate and context-aware responses to customer queries.
+For this practical implementation, I developed **Sweet Crumbs Home Bakery – Intelligent Workflow System**, an AI-powered workflow application designed to understand customer messages, identify their intent, and automatically route requests to appropriate processing components.
 
-The application uses Python, LangChain, LangGraph, Groq, and ChromaDB to retrieve relevant business information and generate responses based on stored knowledge.
+The system uses Python, LangChain, LangGraph, and Groq-hosted LLMs to classify customer requests and execute different workflow branches.
 
-By integrating a vector database with conversational memory, the assistant can retrieve relevant bakery policies, maintain conversation context, and reduce incorrect or unsupported responses.
+Based on the detected intent, the application routes customer messages into three specialized categories:
 
-This project demonstrates how Retrieval-Augmented Generation and memory management can improve the reliability and effectiveness of AI-powered customer support applications.
+- **FAQ:** Handles customer questions related to bakery products, delivery, pricing, operating hours, and business policies.
+- **Order:** Processes cake booking requests and order-related operations.
+- **Other:** Handles greetings and unrelated customer messages.
+
+This project demonstrates how multiple AI components, specialized agents, and external tools can work together within a structured, stateful workflow.
 
 ## 2. Project Objectives
 
-- Understand the fundamentals of Retrieval-Augmented Generation (RAG).
-- Explore vector databases and their applications in AI.
-- Store bakery business information in ChromaDB.
-- Implement semantic search for relevant information retrieval.
-- Integrate custom retrieval tools into an AI agent.
-- Implement conversational memory using LangGraph.
-- Maintain independent conversation histories using thread IDs.
-- Improve response accuracy by grounding answers in retrieved information.
-- Reduce hallucinations in LLM-powered applications.
+- Understand the difference between AI workflows and autonomous AI agents.
+- Explore fundamental AI planning techniques.
+- Implement intent classification using structured LLM outputs.
+- Understand state management using LangGraph.
+- Develop workflow nodes and graph connections.
+- Implement conditional routing based on customer intent.
+- Integrate specialized AI agents with custom Python tools.
+- Visualize workflow architecture using Mermaid.
+- Monitor and debug graph execution using streaming updates.
+- Build structured multi-branch AI applications.
 
 ## 3. Technologies and Tools Used
 
@@ -42,171 +47,234 @@ This project demonstrates how Retrieval-Augmented Generation and memory manageme
 | Development Environment | Google Colab |
 | LLM API Provider | Groq API |
 | AI Framework | LangChain |
-| Agent Framework | LangGraph |
+| Workflow Framework | LangGraph |
+| Structured Data Validation | Pydantic |
+| State Management | TypedDict |
 | Vector Database | ChromaDB |
-| AI Architecture | Retrieval-Augmented Generation (RAG) |
-| Search Technique | Semantic Search |
-| Memory Management | Checkpoint-Based Memory |
-| Core Concepts | Embeddings, Retrieval, Context Management |
+| Visualization | Mermaid |
+| AI Concepts | Planning, Intent Classification, Conditional Routing |
+| Execution Monitoring | LangGraph Streaming |
 
-## 4. Project Implementation
+## 4. Project Architecture
 
-### 4.1 ChromaDB Knowledge Base Development
+The application follows a structured workflow architecture in which customer messages are classified and routed to specialized processing nodes.
 
-Created a ChromaDB collection named `sweet_crumbs_faq` to store 12 predefined bakery-related facts.
+### Workflow Execution Steps
 
-The knowledge base acts as an information source for answering customer questions.
+**Step 1: START – Customer Input**
 
-**Information Categories:**
+The system receives a message from the customer through the conversational interface.
 
-- Delivery policies and delivery charges.
-- Accepted payment methods.
-- Order cancellation policies.
-- Photo cake requirements.
-- Advance order notice periods.
-- Eggless cake availability.
-- Allergen information.
-- Cake storage instructions.
-- Custom cake messages.
-- Candle availability.
-- Discount policies.
-- Customer pickup timings.
+**Step 2: Intent Classification**
 
-### 4.2 Semantic Search Implementation
+An LLM analyzes the customer message and identifies the appropriate intent using structured output.
 
-Implemented vector-based semantic search to identify relevant information from the ChromaDB knowledge base based on customer questions.
+**Step 3: Conditional Routing**
 
-Unlike traditional keyword matching, semantic search focuses on understanding the meaning and context of a query.
+LangGraph evaluates the detected intent and selects the corresponding workflow branch.
 
-**Example Interaction:**
+**Step 4: Specialized Processing**
 
-**Customer Query:**
+The message is forwarded to one of three processing nodes:
 
-"What is your delivery policy and delivery charge?"
+- FAQ Node – Retrieves relevant bakery information and generates answers.
+- Order Node – Handles product pricing and order-management operations.
+- Other Node – Generates predefined responses for greetings and unrelated messages.
 
-**Retrieved Information:**
+**Step 5: END – Final Response**
 
-"We deliver within 5 km of the bakery. Delivery is Rs 50, free for orders above Rs 1,000."
+The selected node generates the response and returns the result to the customer.
 
-This approach helps the assistant retrieve relevant business information even when customers use different words to ask similar questions.
+## 5. Workflow Architecture Diagram
 
-### 4.3 Custom FAQ Search Tool
+The following diagram represents the execution flow of the Sweet Crumbs Intelligent Workflow System.
 
-Developed a custom Python tool named `search_faq` to connect the AI agent with the ChromaDB knowledge base.
+```text
+                    START
+                       |
+                       v
+                Customer Message
+                       |
+                       v
+                Classify Intent
+                       |
+                       v
+              Conditional Routing
+                 /     |     \
+                /      |      \
+               v       v       v
+              FAQ     ORDER   OTHER
+               |       |       |
+               v       v       v
+          Search FAQ  Process  Direct
+          Get Price    Order   Response
+          Check Open   Get Price
+               |       Log Order
+                \      |      /
+                 \     |     /
+                       v
+                      END
+```
 
-**Key Features:**
+## 6. Key Concepts Implemented
 
-- Accepts customer questions as input.
-- Performs semantic search in ChromaDB.
-- Retrieves relevant bakery information.
-- Provides retrieved content to the AI agent.
-- Supports accurate responses to business policy questions.
+### 6.1 Intent Classification
 
-This implementation demonstrates how external knowledge retrieval can be integrated into an AI agent through custom tools.
+Implemented LLM-based intent classification using Pydantic structured output.
 
-### 4.4 Conversational Memory Using LangGraph
+The system identifies customer messages and assigns one of three predefined intents:
 
-Implemented checkpoint-based conversational memory to maintain context across multiple customer interactions.
+- `faq`
+- `order`
+- `other`
 
-The implementation uses LangGraph memory capabilities to preserve conversation history.
+This allows the workflow to understand customer requirements before executing the appropriate operations.
 
-**Key Features:**
+### 6.2 State Management Using TypedDict
 
-- Maintains previous conversation messages.
-- Supports contextual follow-up questions.
-- Uses separate thread IDs for different customers.
-- Keeps individual customer conversations independent.
-- Improves continuity during multi-turn conversations.
+Created a structured state definition named `BakeryState` using Python's `TypedDict`.
 
-### 4.5 Reliable Response Generation
+The state manages important workflow information, including:
 
-Configured the AI assistant to use retrieved knowledge when answering bakery-related policy questions.
+- Customer message.
+- Detected customer intent.
+- Generated response.
 
-The assistant follows instructions to:
+This enables different workflow nodes to access and update shared information during graph execution.
 
-- Prioritize information retrieved from the knowledge base.
-- Avoid inventing unsupported business policies.
-- Communicate clearly when information is unavailable.
-- Provide relevant answers based on customer queries.
-- Maintain conversational context during interactions.
+### 6.3 LangGraph Nodes
 
-This approach helps reduce hallucinations and improves the reliability of the assistant.
+Developed separate processing functions to represent individual workflow components.
 
-## 5. Testing and Validation
+**Implemented Nodes:**
 
-Performed practical testing to evaluate knowledge retrieval, response accuracy, and conversational memory.
+1. Classification Node – Identifies the customer's intent.
+2. FAQ Node – Processes frequently asked questions.
+3. Order Node – Handles cake booking and pricing operations.
+4. Other Node – Handles greetings and unrelated messages.
 
-| Test Case | Testing Objective |
+Each node performs a specific task within the overall workflow.
+
+### 6.4 Conditional Edges and Routing
+
+Implemented conditional edges in LangGraph to dynamically route customer requests based on the classification result.
+
+The routing mechanism directs messages to the appropriate node without executing unnecessary workflow branches.
+
+This improves workflow organization and makes the application easier to maintain and extend.
+
+### 6.5 AI Agents and Tool Integration
+
+Integrated specialized AI agents with custom Python tools to perform bakery-related operations.
+
+**FAQ Agent Tools:**
+
+| Tool | Function |
 |---|---|
-| Delivery Policy | Verify retrieval of delivery information and charges. |
-| Allergen Information | Retrieve relevant allergen details. |
-| Photo Cake Notice Period | Check advance booking requirements. |
-| UPI Payment | Verify accepted payment methods. |
-| Unknown Questions | Check assistant behaviour when information is unavailable. |
-| Conversation Context | Test contextual follow-up questions. |
-| Customer Isolation | Verify independent conversations using separate thread IDs. |
+| `search_faq` | Retrieves relevant information from the bakery knowledge base. |
+| `get_price` | Calculates bakery product prices. |
+| `is_open` | Checks bakery operating hours. |
 
-These tests helped evaluate the assistant's ability to retrieve relevant information and maintain consistent responses across multiple interactions.
+**Order Agent Tools:**
 
-## 6. How to Run the Project
+| Tool | Function |
+|---|---|
+| `get_price` | Calculates the total order price. |
+| `log_order` | Saves customer order information. |
 
-**Step 1:** Open the Day 5 project notebook using Google Colab.
+This implementation demonstrates how specialized agents can use external tools within a structured workflow.
+
+### 6.6 Graph Visualization and Streaming
+
+Explored LangGraph visualization and streaming capabilities to understand workflow execution.
+
+**Implementation highlights:**
+
+- Visualized graph architecture using Mermaid.
+- Observed the execution of individual workflow nodes.
+- Monitored conditional routing decisions.
+- Used streaming updates to understand graph execution.
+- Improved workflow debugging and monitoring.
+
+## 7. Testing and Results
+
+Performed practical testing using different customer messages to verify intent classification, conditional routing, and response generation.
+
+### Test Cases
+
+| Customer Message | Detected Intent | Expected Result |
+|---|---|---|
+| Do you deliver to my area? | FAQ | Delivery information returned. |
+| Book 2 eggless plum cakes for 24 Dec. | Order | Order processing initiated and successfully saved. |
+| Good morning! | Other | Greeting response returned. |
+| Is the plum cake nut-free? | FAQ | FAQ agent handles the question. |
+
+### Testing Summary
+
+**Status:** All three workflow branches were successfully tested.
+
+The testing process demonstrated that the application could identify different customer intents and route requests to the appropriate processing components.
+
+## 8. How to Run the Project
+
+**Step 1:** Open the Day 6 notebook using Google Colab.
 
 **Step 2:** Install the required Python dependencies.
 
 **Step 3:** Configure the Groq API key securely using Google Colab Secrets.
 
-**Step 4:** Execute the required setup and agent-tool implementation cells.
+**Step 4:** Execute the notebook cells sequentially to initialize the environment and required components.
 
-**Step 5:** Create the ChromaDB FAQ collection and populate it with bakery information.
+**Step 5:** Initialize the LangGraph state, nodes, edges, and conditional routing.
 
-**Step 6:** Configure the custom `search_faq` retrieval tool.
+**Step 6:** Configure the FAQ and Order agents with their respective tools.
 
-**Step 7:** Initialize the AI agent with conversational memory and checkpointing.
+**Step 7:** Compile and execute the workflow.
 
-**Step 8:** Run customer queries and perform retrieval and conversation-memory tests.
+**Step 8:** Test the application using different customer messages and observe the workflow execution results.
 
-**Security Note:** Never expose API keys, authentication tokens, or private credentials in public GitHub repositories.
+**Security Note:** Never upload API keys, authentication tokens, or other confidential credentials to a public GitHub repository.
 
-## 7. Key Learning Outcomes
+## 9. Key Learning Outcomes
 
 Through this practical implementation, I gained hands-on experience in:
 
-- Understanding Retrieval-Augmented Generation (RAG) architecture.
-- Working with vector databases using ChromaDB.
-- Understanding semantic search and information retrieval.
-- Creating and managing knowledge bases.
-- Integrating custom retrieval tools into AI agents.
-- Implementing conversational memory using LangGraph.
-- Understanding checkpoint-based memory management.
-- Managing independent conversations using thread IDs.
-- Grounding LLM responses in retrieved business information.
-- Developing more reliable and context-aware AI assistants.
+- Understanding the fundamentals of AI workflows and planning.
+- Differentiating between traditional workflows and AI agents.
+- Building stateful AI applications using LangGraph.
+- Implementing structured intent classification using Pydantic.
+- Managing workflow state using TypedDict.
+- Creating graph nodes and conditional edges.
+- Designing multi-branch workflow architectures.
+- Integrating specialized AI agents with Python tools.
+- Visualizing graph execution using Mermaid.
+- Monitoring workflow execution through streaming updates.
+- Testing and debugging multi-component AI applications.
 
-## 8. Task Completion Status
-
-**Status: COMPLETED**
-
-Successfully implemented the Sweet Crumbs AI Bakery Assistant using Retrieval-Augmented Generation, ChromaDB, LangChain, and LangGraph.
-
-The implementation demonstrates how vector-based knowledge retrieval and conversational memory can work together to build intelligent, context-aware, and more reliable AI-powered applications.
-
-## 9. Future Enhancements
+## 10. Future Enhancements
 
 Potential improvements for future development include:
 
-- Expanding the bakery knowledge base with additional business information.
-- Improving semantic retrieval accuracy.
-- Implementing advanced RAG techniques.
-- Developing a web-based chatbot interface.
-- Integrating real-time order tracking.
-- Adding customer-specific order history.
-- Exploring more advanced AI agent architectures.
-- Integrating additional external tools and APIs.
+- Implementing human approval before final order confirmation.
+- Adding persistent conversation memory.
+- Improving FAQ retrieval and intent classification accuracy.
+- Integrating real-time order-status tracking.
+- Adding customer authentication.
+- Developing a user-friendly web-based chatbot interface.
+- Implementing additional workflow branches for cancellations and refunds.
+- Exploring advanced planning and multi-agent collaboration techniques.
 
-## 10. Learning Journey
+## 11. Task Completion Status
 
-My Agentic AI learning journey continues with a focus on developing intelligent applications using LLMs, external tools, knowledge retrieval, and memory management.
+**Status: COMPLETED**
+
+Successfully developed the Sweet Crumbs Home Bakery Intelligent Workflow System using LangGraph, LangChain, Groq, and Pydantic.
+
+The implementation demonstrates how structured intent classification, state management, conditional routing, and specialized AI agents can work together to automate customer interactions and business operations.
+
+## 12. Learning Journey
+
+My Agentic AI learning journey continues with a focus on building intelligent workflows, integrating specialized agents, and developing practical AI-powered automation systems.
 
 **Previous Learning Modules:**
 
@@ -215,8 +283,9 @@ My Agentic AI learning journey continues with a focus on developing intelligent 
 - **Day 3:** Building an AI Customer Support Assistant.
 - **Day 4:** Building AI Agents with Tools, Structured Output & Google Sheets.
 - **Day 5:** Building Agentic AI Applications with Memory & RAG.
+- **Day 6:** Workflows, Planning & LangGraph.
 
-Each practical implementation helps me strengthen my technical knowledge and develop real-world applications using Artificial Intelligence, Machine Learning, and Agentic AI technologies.
+Each practical implementation helps me strengthen my technical knowledge and develop real-world applications using Artificial Intelligence, Machine Learning, Large Language Models, and Agentic AI technologies.
 
 ---
 
@@ -227,9 +296,12 @@ Each practical implementation helps me strengthen my technical knowledge and dev
 **Degree:** Bachelor of Technology (B.Tech)  
 **Learning Program:** Drive Ready – AI Agents | One Person Company (OPC) 2026
 
-*Learning continuously, exploring intelligent technologies, and building practical AI-powered solutions.*
+*Exploring intelligent systems, designing AI workflows, and transforming innovative ideas into practical AI-powered solutions.*
 
 ---
-**Project:** Sweet Crumbs – Agentic AI with Memory & RAG  
-**Day:** 05  
-**Status:** Successfully Completed
+
+**Project Name:** Sweet Crumbs Home Bakery – Intelligent Workflow System  
+**Workshop:** Agentic AI – Day 6  
+**Topic:** Workflows, Planning & LangGraph  
+**Development Environment:** Google Colab  
+**Task Status:** Successfully Completed
