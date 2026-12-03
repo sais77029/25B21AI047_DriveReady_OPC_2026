@@ -1,30 +1,36 @@
-# DAY 1 – Understanding LLMs and Making Your First API Call
+# Agentic AI – Day 3: Building an AI Customer Support Assistant
 
-### Drive Ready – AI Agents | One Person Company (OPC) 2026
+### Sweet Crumbs Home Bakery | Drive Ready – AI Agents | OPC 2026
 
 **Student Name:** Gunnam Satya Sai Ram  
 **Branch:** Artificial Intelligence and Machine Learning (AIML)  
-**Technology:** Python | Groq API | LangChain | Google Colab
+**Program:** B.Tech  
+**Technologies:** Python | LangChain | Groq API | GPT-OSS-120B | Google Colab
 
 ---
 
-## 1. Overview
+## 1. Project Overview
 
-Day 1 focuses on understanding the fundamentals of Large Language Models (LLMs) and gaining practical experience in interacting with AI models through API integration.
+As part of Day 3 of my **Drive Ready – AI Agents | One Person Company (OPC) 2026** learning journey, I explored the practical implementation of Large Language Models (LLMs), prompt engineering, automated testing, and fundamental AI agent concepts.
 
-This practical implementation demonstrates how to connect Python applications with Groq-hosted LLMs, integrate language models using LangChain, and develop a basic AI-powered chatbot for a home bakery.
+The main objective of this practical was to understand how to build, configure, evaluate, and improve an intelligent customer support application using Python, LangChain, and the Groq API.
 
-Additionally, the implementation explores prompt injection detection using Meta Llama Prompt Guard 2 to understand potential security risks associated with LLM-based applications.
+For this implementation, I continued developing the **Sweet Crumbs Home Bakery AI Assistant**, a customer support chatbot designed to handle customer queries related to bakery products, pricing, and business policies.
 
-## 2. Objectives
+This project demonstrates how structured system prompts, LLM chains, conversation history, and automated evaluation techniques can be combined to develop more reliable and consistent AI-powered applications.
 
-- Understand the fundamentals and working principles of Large Language Models.
-- Establish API connectivity with Groq using Python.
-- Integrate LLMs using the LangChain framework.
-- Design and implement effective system prompts.
-- Develop an AI-powered chatbot with predefined business instructions.
-- Explore prompt injection detection using Meta Llama Prompt Guard 2.
-- Understand secure API key management using environment variables and Google Colab Secrets.
+## 2. Learning Objectives
+
+- Understand the fundamentals of LLM-powered applications.
+- Develop structured system prompts using prompt engineering techniques.
+- Build LLM chains using the LangChain framework.
+- Integrate Groq-hosted language models with Python.
+- Implement conversation history for contextual interactions.
+- Perform automated testing of chatbot responses.
+- Evaluate LLM performance using test pass rates.
+- Experiment with prompt improvements and temperature settings.
+- Understand the differences between traditional Python programs, LLM applications, and AI agents.
+- Develop reusable Python functions for future agent-tool integration.
 
 ## 3. Technologies and Tools Used
 
@@ -32,83 +38,165 @@ Additionally, the implementation explores prompt injection detection using Meta 
 |---|---|
 | Programming Language | Python |
 | Development Environment | Google Colab |
-| LLM API Provider | Groq |
-| Framework | LangChain |
-| Language Model | GPT-OSS 120B |
-| Security Model | Meta Llama Prompt Guard 2 |
-| Core Concepts | Prompt Engineering, API Integration, System Prompts, Prompt Injection Detection |
+| LLM Framework | LangChain |
+| LLM API Provider | Groq API |
+| Language Model | GPT-OSS-120B |
+| Prompt Engineering | System Prompt, ChatPromptTemplate |
+| Testing | CSV-Based Automated Testing |
+| Data Handling | Python, CSV |
+| Core Concepts | LLM Chains, Conversation History, AI Agents |
 
-## 4. Tasks Implemented
+## 4. Project Implementation
 
-### Task 1: Groq API Integration
+### 4.1 System Prompt Engineering
 
-Established a connection between Python and the Groq API to access and interact with Large Language Models.
+Designed a custom SYSTEM prompt to define the chatbot's identity, responsibilities, business information, and behavioural guidelines.
 
-### Task 2: LLM Integration Using LangChain
+Implementation highlights:
 
-Integrated the Groq-hosted language model using the `ChatGroq` component from LangChain to send user messages and generate AI-powered responses.
+- Defined the chatbot's role and responsibilities.
+- Incorporated five predefined business facts.
+- Established three behavioural rules.
+- Added instructions to prevent incorrect product pricing.
+- Restricted the chatbot from making unconfirmed business promises.
+- Improved response consistency and relevance.
 
-### Task 3: AI-Powered Home Bakery Chatbot
+### 4.2 LLM Chain Development
 
-Developed a basic AI chatbot for **Sweet Crumbs Home Bakery** using predefined business rules and instructions.
+Developed an LLM processing pipeline using LangChain and integrated it with the Groq API.
 
-The chatbot follows these business policies:
+Key implementation features:
 
-- Cakes are prepared only after receiving an order.
-- Customers must place orders at least 24 hours in advance.
-- Eggless cake options are available.
-- Specific delivery times cannot be guaranteed.
+- Used `ChatPromptTemplate` to structure conversations.
+- Integrated the GPT-OSS-120B model through Groq.
+- Configured the chatbot to generate responses based on system instructions.
+- Implemented conversation history to maintain contextual interactions.
 
-### Task 4: System Prompt Implementation
+### 4.3 Automated Testing
 
-Designed a structured system prompt to define the chatbot's identity, responsibilities, business information, response guidelines, and communication style.
+Developed an automated testing mechanism to evaluate the chatbot's response quality.
 
-This helps ensure that the chatbot provides consistent and relevant responses while following the bakery's predefined policies.
+Implementation details:
 
-### Task 5: Prompt Injection Detection
+- Created a `tests.csv` file containing 10 customer questions.
+- Defined expected response keywords for each test case.
+- Developed a Python testing function to evaluate generated responses.
+- Compared actual responses against expected keywords.
+- Calculated overall performance using test pass rates.
 
-Integrated **Meta Llama Prompt Guard 2** to experiment with identifying potentially malicious inputs and prompt injection attempts.
+This approach helped evaluate chatbot behaviour systematically instead of relying only on manual testing.
 
-Explored how prompt injection detection can improve the security and reliability of LLM-powered applications.
+### 4.4 Prompt Improvement Experiment
 
-## 5. Project Files
+Conducted a prompt improvement experiment to understand how system instructions influence LLM performance.
+
+Experiment process:
+
+1. Executed the initial chatbot implementation.
+2. Recorded the baseline automated testing results.
+3. Improved the SYSTEM prompt by introducing a price-calculation instruction.
+4. Executed the automated tests again.
+5. Compared the baseline and improved prompt results.
+
+This experiment demonstrated the importance of clear and specific instructions in improving LLM responses.
+
+### 4.5 Temperature Experiment
+
+Experimented with different LLM generation settings to understand their influence on response behaviour.
+
+The model was tested twice using a temperature setting of `1.0`.
+
+**Experimental Results**
+
+| Experiment | Temperature | Pass Rate |
+|---|---:|---:|
+| Run 1 | 1.0 | 60% |
+| Run 2 | 1.0 | 60% |
+
+**Observation:**
+
+Both experimental runs achieved an identical pass rate of 60%.
+
+This indicates that repeated executions with the same temperature setting can produce the same overall evaluation score. However, temperature alone does not guarantee identical responses or performance.
+
+### 4.6 Understanding AI Agents
+
+Explored the fundamental differences between traditional Python programming, standalone LLM interactions, and AI agents.
+
+| Concept | Description |
+|---|---|
+| Plain Python Code | Executes predefined instructions and functions. |
+| Single LLM Call | Generates responses based on user input and prompts. |
+| AI Agent | Uses an LLM to determine actions and interact with tools to accomplish tasks. |
+
+Additionally, implemented two reusable Python functions as preparation for future agent-tool integration.
+
+**Function 1: `get_price()`**
+
+Calculates bakery product prices based on the selected product and required quantity.
+
+**Function 2: `check_order_availability()`**
+
+Checks whether a customer's order follows the bakery's minimum 24-hour advance-order policy.
+
+These functions establish the foundation for integrating external tools into future AI agent applications.
+
+## 5. Repository Structure
+
+```text
+agenticAI-Day3/
+│
+├── agenticAI_Day3.ipynb
+├── tests.csv
+└── README.md
+```
 
 | File Name | Description |
 |---|---|
-| `task.py` | Python source code containing the practical implementation. |
-| `agenticAI_Day1.ipynb` | Google Colab notebook containing implementation code and execution results. |
-| `README.md` | Project documentation explaining the objectives, implementation, and learning outcomes. |
+| `agenticAI_Day3.ipynb` | Google Colab notebook containing the complete implementation and experiments. |
+| `tests.csv` | Dataset containing customer questions and expected response keywords. |
+| `README.md` | Project documentation describing the implementation and learning outcomes. |
 
 ## 6. Key Learning Outcomes
 
 Through this practical implementation, I gained hands-on experience in:
 
-- Understanding the fundamentals of Large Language Models.
-- Connecting Python applications with external LLM APIs.
-- Integrating Groq-hosted models using LangChain.
-- Designing structured system prompts for AI applications.
-- Developing a basic AI-powered business chatbot.
-- Understanding prompt injection vulnerabilities and detection techniques.
-- Managing API credentials securely using environment variables and Google Colab Secrets.
+- Designing structured SYSTEM prompts for business-specific AI applications.
+- Building LLM chains using LangChain.
+- Integrating GPT-OSS-120B through the Groq API.
+- Managing conversation history for contextual responses.
+- Developing automated evaluation systems for chatbot testing.
+- Measuring chatbot performance using test pass rates.
+- Understanding the impact of prompt modifications on LLM responses.
+- Experimenting with temperature settings.
+- Understanding the fundamental architecture of AI agents.
+- Creating reusable Python functions for future tool integration.
 
 ## 7. Task Completion Status
 
 **Status: COMPLETED**
 
-Successfully implemented and tested the Day 1 practical exercises, including Groq API integration, LangChain-based LLM interaction, chatbot development, system prompt configuration, and prompt injection detection.
+Successfully implemented and tested the Day 3 practical exercises, including system prompt engineering, LangChain integration, conversation history, automated chatbot evaluation, prompt improvement experiments, temperature testing, and reusable Python functions.
 
 ## 8. Learning Journey
 
-This implementation marks the beginning of my **Drive Ready – AI Agents | One Person Company (OPC) 2026** learning journey.
+My Agentic AI learning journey continues with a focus on developing intelligent applications through practical implementation.
 
-As a student specializing in **Artificial Intelligence and Machine Learning (AIML)**, this practical exercise helped me strengthen my understanding of LLM technologies and their real-world applications.
+**Previous Learning Modules:**
 
-I look forward to exploring advanced AI concepts, building intelligent agents, and developing practical AI-driven projects throughout this learning journey.
+- **Day 1:** Understanding LLMs and Making Your First API Call.
+- **Day 2:** Prompts, Memory & Python for AI Agents.
+- **Day 3:** Building an AI Customer Support Assistant.
+
+Each day provides an opportunity to strengthen my technical knowledge, explore emerging AI technologies, and develop practical skills in building intelligent AI-powered applications.
 
 ---
 
-### Developed By
+## 9. Author Information
 
 **Gunnam Satya Sai Ram**  
 **Branch:** Artificial Intelligence and Machine Learning (AIML)  
-**Learning Track:** Drive Ready – AI Agents | OPC 2026
+**Degree:** Bachelor of Technology (B.Tech)  
+**Learning Program:** Drive Ready – AI Agents | One Person Company (OPC) 2026
+
+*Learning, experimenting, and building intelligent AI solutions through continuous practical development.*
